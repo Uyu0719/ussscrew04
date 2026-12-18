@@ -1,6 +1,6 @@
-const CACHE_NAME = "crew-check-v1";
+const CACHE_NAME = "crew-check-original-v1";
 
-const FILES_TO_CACHE = [
+const FILES = [
   "./",
   "./index.html",
   "./manifest.json",
@@ -10,7 +10,7 @@ const FILES_TO_CACHE = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(FILES_TO_CACHE))
+      .then(cache => cache.addAll(FILES))
       .then(() => self.skipWaiting())
   );
 });
