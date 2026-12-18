@@ -1,0 +1,20 @@
+
+{
+  "name": "crew 持ち物チェックリスト",
+  "short_name": "crewチェック",
+  "description": "浦島坂田船crewのためのライブ持ち物チェックリスト",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#171717",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
