@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#873047">
+<title>CREW PACKING LIST</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#faf7f2;color:#35252a;
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;
+}
+header{
+  background:#873047;color:white;text-align:center;
+  padding:28px 16px 22px;
+}
+header h1{font-size:25px;margin:0}
+header p{font-size:11px;letter-spacing:2px;margin:7px 0 0}
+main{max-width:650px;margin:auto;padding:18px 14px 45px}
+.intro{text-align:center;margin:8px 0 20px}
+.intro h2{font-size:19px;margin:0 0 6px}
+.intro p{font-size:12px;color:#88777c}
+.progress{
+  background:#eadfe2;border-radius:20px;height:10px;overflow:hidden;
+  margin:12px 0 7px;
+}
+#bar{height:100%;width:0;background:#873047;transition:.2s}
+#count{text-align:right;font-size:12px;color:#80636b}
+section{
+  background:white;border-radius:13px;margin:15px 0;
+  padding:15px;box-shadow:0 2px 10px #49313a0c;
+}
+section h3{margin:0 0 12px;font-size:16px}
+.item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 3px;border-bottom:1px solid #f0eaec;
+  font-size:14px;
+}
+.item:last-child{border:0}
+.item input{width:19px;height:19px;accent-color:#873047}
+.item small{display:block;color:#9a898e;font-size:11px;margin-top:3px}
+.item:has(input:checked) span{text-decoration:line-through;color:#aaa}
+.add{display:flex;gap:7px;margin-top:12px}
+.add input{
+  min-width:0;flex:1;padding:11px;border:1px solid #ddd;
+  border-radius:8px;font-size:14px;
+}
+button{
+  border:0;border-radius:8px;background:#873047;color:white;
+  padding:10px 14px;font-size:13px;
+}
+.reset{background:#eee7e9;color:#68434d;width:100%;margin-top:15px}
+footer{text-align:center;color:#a18f94;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>CREW PACKING LIST</h1>
+  <p>URASHIMA SAKATASEN</p>
+</header>
+<main>
+  <div class="intro">
+    <h2>遠征・ライブ持ち物チェック</h2>
+    <p>忘れ物がないように準備しよう！</p>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="count">0 / 0 準備完了</div>
+  <div id="lists"></div>
+  <section>
+    <h3>自分専用の持ち物を追加</h3>
+    <div class="add">
+      <input id="newItem" placeholder="持ち物を入力">
+      <button onclick="addItem()">追加</button>
+    </div>
+  </section>
+  <button class="reset" onclick="resetChecks()">チェックをすべてリセット</button>
+</main>
+<footer>Have a wonderful live day!</footer>
+<script>
+const groups=[
+["必須",[
+["スマホ",""],["財布",""],["小銭","コインロッカー・ドリンク代"],
+["身分証明書",""],["ティッシュ＆ハンカチ",""],["ペンライト",""],
+["モバイルバッテリー","コード"]]],
+["宿泊",[
+["充電ポート","コード"],["メイク道具一式",""],["参戦服",""],
+["靴下","ストッキング"],["下着一式","宿泊数に応じて"],
+["スキンケアセット",""],["メイク落とし",""],["オーラルケアセット",""],
+["バスセット","洗顔料など"],["部屋着","宿泊先による"],
+["ヘアアイロン",""],["ヘアスプレー","ヘアワックス"],
+["コンタクトケース","洗浄液"],["ヘアケアセット","オイルなど"]]],
+["人によっては必要なもの",[
+["鍵","家・車など"],["薬","サプリなど"],["購入したグッズを入れる袋",""],
+["生理用品",""],["双眼鏡",""],["ツアータオル",""],["Tシャツ","法被"],
+["手紙",""],["ぬい＆アクスタ","アクキー"],["痛バッグ",""],
+["ネイルチップ",""],["銀テや飛来物を入れるケース",""],["コンタクト",""]]],
+["あれば便利かも？",[
+["飲み物",""],["日薬",""],["ごみ袋",""],["イヤホン",""],
+["摘まめるお菓子","羊羹やカステラなど"],["除菌","ウェット・スプレー"],
+["カイロ","冬"],["折り畳み傘","日傘"],
+["団扇・扇子・ハンディファン","夏"],["マスク",""],
+["日焼け止め",""],["保険証",""],["酔い止め",""],
+["替えの電池","ペンライト用"],["アイマスク","ホット"],
+["スマホショルダーストラップ",""],["ペットボトルホルダー",""]]]
+];
+let custom=JSON.parse(localStorage.getItem("crewCustom")||"[]");
+let checks=JSON.parse(localStorage.getItem("crewChecks")||"{}");
+function save(){
+ localStorage.setItem("crewCustom",JSON.stringify(custom));
+ localStorage.setItem("crewChecks",JSON.stringify(checks));
+}
+function render(){
+ const root=document.getElementById("lists");
+ root.innerHTML="";
+ let total=0,done=0;
+ groups.forEach(([name,items],g)=>{
+  const section=document.createElement("section");
+  const title=document.createElement("h3");
+  title.textContent=name;section.appendChild(title);
+  items.forEach((item,i)=>makeRow(section,item,"g"+g+"i"+i));
+  root.appendChild(section);
+ });
+ if(custom.length){
+  const section=document.createElement("section");
+  const title=document.createElement("h3");
+  title.textContent="自分で追加したもの";
+  section.appendChild(title);
+  custom.forEach((item,i)=>makeRow(section,[item,""],"c"+i,true));
+  root.appendChild(section);
+ }
+ function makeRow(parent,item,key,removable=false){
+  total++;
+  if(checks[key])done++;
+  const label=document.createElement("label");
+  label.className="item";
+  const input=document.createElement("input");
+  input.type="checkbox";input.checked=!!checks[key];
+  input.addEventListener("change",()=>{
+   checks[key]=input.checked;save();render();
+  });
+  const span=document.createElement("span");
+  span.textContent=item[0];
+  if(item[1]){
+   const small=document.createElement("small");
+   small.textContent=item[1];span.appendChild(small);
+  }
+  label.append(input,span);
+  if(removable){
+   const del=document.createElement("button");
+   del.textContent="削除";del.style.marginLeft="auto";
+   del.onclick=()=>{
+    custom.splice(Number(key.slice(1)),1);
+    delete checks[key];save();render();
+   };
+   label.appendChild(del);
+  }
+  parent.appendChild(label);
+ }
+ document.getElementById("bar").style.width=
+  (total?done/total*100:0)+"%";
+ document.getElementById("count").textContent=
+  done+" / "+total+" 準備完了";
+}
+function addItem(){
+ const input=document.getElementById("newItem");
+ const value=input.value.trim();
+ if(!value)return;
+ custom.push(value);input.value="";save();render();
+}
+function resetChecks(){
+ if(!confirm("すべてのチェックをリセットする？"))return;
+ checks={};save();render();
+}
+render();
+</script>
+</body>
+</html>
