@@ -4,294 +4,258 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#873047">
-<meta name="description" content="浦島坂田船crewのライブ・遠征持ち物チェックリスト">
+<meta name="theme-color" content="#171717">
+<meta name="description" content="浦島坂田船crewの遠征持ち物チェックリスト">
 <title>CREW PACKING LIST</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#FAF8F3;
+  color:#352C30;
+  font-family:-apple-system,BlinkMacSystemFont,
+  "Hiragino Kaku Gothic ProN",sans-serif;
 }
 
-body {
-  margin: 0;
-  background: #faf8f3;
-  color: #352c30;
-  font-family: -apple-system, BlinkMacSystemFont,
-    "Hiragino Kaku Gothic ProN", sans-serif;
+/* BLACK HEADER */
+header{
+  background:#171717;
+  color:#fff;
+  text-align:center;
+  padding:30px 15px 25px;
 }
 
-/* ヘッダー */
-header {
-  background: #873047;
-  color: white;
-  text-align: center;
-  padding: 27px 15px 24px;
+header h1{
+  margin:0;
+  font-size:25px;
+  letter-spacing:1.5px;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 25px;
-  letter-spacing: 1px;
+header p{
+  margin:8px 0 0;
+  font-size:11px;
+  letter-spacing:3px;
+  color:#ccc;
 }
 
-header p {
-  margin: 8px 0 0;
-  font-size: 11px;
-  letter-spacing: 3px;
+main{
+  width:100%;
+  max-width:680px;
+  margin:auto;
+  padding:20px 14px 45px;
 }
 
-/* メイン */
-main {
-  width: 100%;
-  max-width: 680px;
-  margin: auto;
-  padding: 20px 14px 45px;
+.intro{
+  text-align:center;
+  margin:5px 0 22px;
 }
 
-.intro {
-  text-align: center;
-  margin: 5px 0 22px;
+.intro h2{
+  font-size:19px;
+  margin:0 0 7px;
 }
 
-.intro h2 {
-  font-size: 19px;
-  margin: 0 0 7px;
+.intro p{
+  font-size:12px;
+  color:#95868A;
+  margin:0;
 }
 
-.intro p {
-  font-size: 12px;
-  color: #95868a;
-  margin: 0;
+/* PROGRESS */
+.progress-area{
+  background:#fff;
+  border-radius:13px;
+  padding:16px;
+  margin-bottom:18px;
+  box-shadow:0 2px 10px #49313a0c;
 }
 
-/* 進捗 */
-.progress-area {
-  background: white;
-  border-radius: 13px;
-  padding: 15px;
-  margin-bottom: 18px;
-  box-shadow: 0 2px 10px #49313a0c;
+.progress{
+  height:10px;
+  background:#E5E1DF;
+  border-radius:20px;
+  overflow:hidden;
 }
 
-.progress {
-  height: 10px;
-  background: #eee6e8;
-  border-radius: 20px;
-  overflow: hidden;
+#bar{
+  height:100%;
+  width:0%;
+  background:#333;
+  border-radius:20px;
+  transition:width .25s;
 }
 
-#bar {
-  height: 100%;
-  width: 0%;
-  background: #873047;
-  border-radius: 20px;
-  transition: width .25s;
+.progress-info{
+  display:flex;
+  justify-content:space-between;
+  margin-top:9px;
+  font-size:12px;
+  color:#6F6267;
 }
 
-.progress-info {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 9px;
-  font-size: 12px;
-  color: #80636b;
+/* CATEGORY */
+.category{
+  border-radius:13px;
+  padding:15px;
+  margin:15px 0;
+  border:1px solid transparent;
 }
 
-/* カテゴリ共通 */
-.category {
-  border-radius: 13px;
-  padding: 15px;
-  margin: 15px 0;
-  border: 1px solid transparent;
+.category h3{
+  font-size:16px;
+  margin:0 0 12px;
 }
 
-.category h3 {
-  font-size: 16px;
-  margin: 0 0 12px;
+/* GREEN */
+.category-green{
+  background:#C6DFC0;
+  border-color:#A5C99D;
+}
+.category-green h3{color:#365B35}
+.category-green input{accent-color:#365B35}
+
+/* PURPLE */
+.category-purple{
+  background:#D2C2E8;
+  border-color:#B9A5D5;
+}
+.category-purple h3{color:#594078}
+.category-purple input{accent-color:#594078}
+
+/* PINK */
+.category-pink{
+  background:#EBC1C2;
+  border-color:#D9A3A7;
+}
+.category-pink h3{color:#823F4B}
+.category-pink input{accent-color:#823F4B}
+
+/* YELLOW */
+.category-yellow{
+  background:#F0D98F;
+  border-color:#DCC36F;
+}
+.category-yellow h3{color:#765B19}
+.category-yellow input{accent-color:#765B19}
+
+/* ITEMS */
+.item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:46px;
+  padding:10px 3px;
+  border-bottom:1px solid #00000015;
+  font-size:14px;
 }
 
-/* 必須：グリーン */
-.category-green {
-  background: #edf5e9;
-  border-color: #d5e7cd;
+.item:last-child{border-bottom:0}
+
+.item input{
+  width:19px;
+  height:19px;
+  flex-shrink:0;
+  margin:0;
 }
 
-.category-green h3 {
-  color: #55764c;
+.item-text{
+  flex:1;
+  min-width:0;
+  line-height:1.5;
 }
 
-.category-green input {
-  accent-color: #64875a;
+.item small{
+  display:block;
+  color:#665B60;
+  font-size:11px;
+  margin-top:2px;
 }
 
-/* 宿泊：パープル */
-.category-purple {
-  background: #f0ebf7;
-  border-color: #dfd5ed;
+.item.done .item-text{
+  color:#71696B;
+  text-decoration:line-through;
 }
 
-.category-purple h3 {
-  color: #78618f;
+/* CUSTOM ITEMS */
+.custom-section{
+  background:#E7E2E4;
+  border:1px solid #D4CBCE;
 }
 
-.category-purple input {
-  accent-color: #806a9c;
+.custom-section h3{color:#50464A}
+
+.delete-btn{
+  background:#5C5054;
+  color:#fff;
+  padding:7px 10px;
+  font-size:11px;
 }
 
-/* 個人別：ピンク */
-.category-pink {
-  background: #f8eceb;
-  border-color: #efd9d8;
+/* ADD */
+.add-box{
+  background:#fff;
+  border:1px solid #E8E1E3;
+  border-radius:13px;
+  padding:16px;
+  margin-top:18px;
 }
 
-.category-pink h3 {
-  color: #a65e64;
+.add-box h3{
+  font-size:15px;
+  margin:0 0 12px;
 }
 
-.category-pink input {
-  accent-color: #b56d73;
+.add-form{
+  display:flex;
+  gap:7px;
 }
 
-/* 便利：イエロー */
-.category-yellow {
-  background: #f8f3df;
-  border-color: #eee4bf;
+.add-form input{
+  min-width:0;
+  flex:1;
+  padding:11px;
+  border:1px solid #D9D3D4;
+  border-radius:8px;
+  font-size:14px;
 }
 
-.category-yellow h3 {
-  color: #927b37;
+button{
+  border:0;
+  border-radius:8px;
+  background:#222;
+  color:white;
+  padding:10px 14px;
+  font-size:13px;
+  cursor:pointer;
 }
 
-.category-yellow input {
-  accent-color: #a38b42;
+.add-form button{white-space:nowrap}
+
+/* ACTIONS */
+.actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:15px;
 }
 
-/* 持ち物 */
-.item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 45px;
-  padding: 10px 3px;
-  border-bottom: 1px solid #0000000c;
-  font-size: 14px;
+.actions button{
+  background:#E7E2E4;
+  color:#50464A;
 }
 
-.item:last-child {
-  border-bottom: 0;
+footer{
+  text-align:center;
+  color:#92868A;
+  font-size:11px;
+  padding:22px 10px;
 }
 
-.item input {
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-  margin: 0;
-}
-
-.item-text {
-  flex: 1;
-  min-width: 0;
-  line-height: 1.5;
-}
-
-.item small {
-  display: block;
-  color: #95878b;
-  font-size: 11px;
-  margin-top: 2px;
-}
-
-.item.done .item-text {
-  color: #a99fa2;
-  text-decoration: line-through;
-}
-
-/* 追加項目 */
-.custom-section {
-  background: #f2eef0;
-  border: 1px solid #e7dfe2;
-}
-
-.custom-section h3 {
-  color: #805b69;
-}
-
-.delete-btn {
-  background: #eee3e6;
-  color: #805b69;
-  padding: 7px 10px;
-  font-size: 11px;
-}
-
-/* 入力欄 */
-.add-box {
-  background: white;
-  border: 1px solid #eee5e7;
-  border-radius: 13px;
-  padding: 16px;
-  margin-top: 18px;
-}
-
-.add-box h3 {
-  font-size: 15px;
-  margin: 0 0 12px;
-}
-
-.add-form {
-  display: flex;
-  gap: 7px;
-}
-
-.add-form input {
-  min-width: 0;
-  flex: 1;
-  padding: 11px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 14px;
-}
-
-button {
-  border: 0;
-  border-radius: 8px;
-  background: #873047;
-  color: white;
-  padding: 10px 14px;
-  font-size: 13px;
-}
-
-.add-form button {
-  white-space: nowrap;
-}
-
-/* 操作ボタン */
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 15px;
-}
-
-.actions button {
-  background: #eee7e9;
-  color: #68434d;
-}
-
-footer {
-  text-align: center;
-  color: #a18f94;
-  font-size: 11px;
-  padding: 22px 10px;
-}
-
-@media (max-width: 380px) {
-  header h1 {
-    font-size: 22px;
-  }
-
-  main {
-    padding: 17px 11px 35px;
-  }
+@media(max-width:380px){
+  header h1{font-size:22px}
+  main{padding:17px 11px 35px}
 }
 </style>
 </head>
@@ -305,36 +269,36 @@ footer {
 
 <main>
 
-  <div class="intro">
-    <h2>遠征・ライブ持ち物チェック</h2>
-    <p>忘れ物がないように準備しよう！</p>
-  </div>
+<div class="intro">
+  <h2>遠征・ライブ持ち物チェック</h2>
+  <p>忘れ物がないように準備しよう！</p>
+</div>
 
-  <div class="progress-area">
-    <div class="progress">
-      <div id="bar"></div>
-    </div>
-    <div class="progress-info">
-      <span id="percent">0%</span>
-      <span id="count">0 / 0 準備完了</span>
-    </div>
+<div class="progress-area">
+  <div class="progress">
+    <div id="bar"></div>
   </div>
-
-  <div id="lists"></div>
-
-  <div class="add-box">
-    <h3>＋ 自分専用の持ち物を追加</h3>
-    <div class="add-form">
-      <input id="newItem" type="text"
-        placeholder="追加したい持ち物を入力">
-      <button id="addButton">追加</button>
-    </div>
+  <div class="progress-info">
+    <span id="percent">0%</span>
+    <span id="count">0 / 0 準備完了</span>
   </div>
+</div>
 
-  <div class="actions">
-    <button id="resetButton">チェックをリセット</button>
-    <button id="clearButton">追加項目を削除</button>
+<div id="lists"></div>
+
+<div class="add-box">
+  <h3>＋ 自分専用の持ち物を追加</h3>
+  <div class="add-form">
+    <input id="newItem" type="text"
+      placeholder="追加したい持ち物を入力">
+    <button id="addButton">追加</button>
   </div>
+</div>
+
+<div class="actions">
+  <button id="resetButton">チェックをリセット</button>
+  <button id="clearButton">追加項目を削除</button>
+</div>
 
 </main>
 
@@ -344,256 +308,240 @@ footer {
 </footer>
 
 <script>
-const groups = [
-  {
-    name: "必須",
-    color: "green",
-    items: [
-      ["スマホ", ""],
-      ["財布", ""],
-      ["小銭", "コインロッカー・ドリンク代"],
-      ["身分証明書", ""],
-      ["ティッシュ＆ハンカチ", ""],
-      ["ペンライト", ""],
-      ["モバイルバッテリー", "コード"]
-    ]
-  },
-  {
-    name: "宿泊",
-    color: "purple",
-    items: [
-      ["充電ポート", "コード"],
-      ["メイク道具一式", ""],
-      ["参戦服", ""],
-      ["靴下", "ストッキング"],
-      ["下着一式", "宿泊数に応じて"],
-      ["スキンケアセット", ""],
-      ["メイク落とし", ""],
-      ["オーラルケアセット", ""],
-      ["バスセット", "洗顔料など"],
-      ["部屋着", "宿泊先による"],
-      ["ヘアアイロン", ""],
-      ["ヘアスプレー", "ヘアワックス"],
-      ["コンタクトケース", "洗浄液"],
-      ["ヘアケアセット", "オイルなど"]
-    ]
-  },
-  {
-    name: "人によっては必要なもの",
-    color: "pink",
-    items: [
-      ["鍵", "家・車など"],
-      ["薬", "サプリなど"],
-      ["購入したグッズを入れる袋", ""],
-      ["生理用品", ""],
-      ["双眼鏡", ""],
-      ["ツアータオル", ""],
-      ["Tシャツ", "法被"],
-      ["手紙", ""],
-      ["ぬい＆アクスタ", "アクキー"],
-      ["痛バッグ", ""],
-      ["ネイルチップ", ""],
-      ["銀テや飛来物を入れるケース", ""],
-      ["コンタクト", ""]
-    ]
-  },
-  {
-    name: "あれば便利かも？",
-    color: "yellow",
-    items: [
-      ["飲み物", ""],
-      ["目薬", ""],
-      ["ごみ袋", ""],
-      ["イヤホン", ""],
-      ["摘まめるお菓子", "羊羹やカステラなど"],
-      ["除菌", "ウェット・スプレー"],
-      ["カイロ", "冬"],
-      ["折り畳み傘", "日傘"],
-      ["団扇・扇子・ハンディファン", "夏"],
-      ["マスク", ""],
-      ["日焼け止め", ""],
-      ["保険証", ""],
-      ["酔い止め", ""],
-      ["替えの電池", "ペンライト用"],
-      ["アイマスク", "ホット"],
-      ["スマホショルダーストラップ", ""],
-      ["ペットボトルホルダー", ""]
-    ]
-  }
+const groups=[
+{
+name:"必須",
+color:"green",
+items:[
+["スマホ",""],
+["財布",""],
+["小銭","コインロッカー・ドリンク代"],
+["身分証明書",""],
+["ティッシュ＆ハンカチ",""],
+["ペンライト",""],
+["モバイルバッテリー","コード"]
+]
+},
+{
+name:"宿泊",
+color:"purple",
+items:[
+["充電ポート","コード"],
+["メイク道具一式",""],
+["参戦服",""],
+["靴下","ストッキング"],
+["下着一式","宿泊数に応じて"],
+["スキンケアセット",""],
+["メイク落とし",""],
+["オーラルケアセット",""],
+["バスセット","洗顔料など"],
+["部屋着","宿泊先による"],
+["ヘアアイロン",""],
+["ヘアスプレー","ヘアワックス"],
+["コンタクトケース","洗浄液"],
+["ヘアケアセット","オイルなど"]
+]
+},
+{
+name:"人によっては必要なもの",
+color:"pink",
+items:[
+["鍵","家・車など"],
+["薬","サプリなど"],
+["購入したグッズを入れる袋",""],
+["生理用品",""],
+["双眼鏡",""],
+["ツアータオル",""],
+["Tシャツ","法被"],
+["手紙",""],
+["ぬい＆アクスタ","アクキー"],
+["痛バッグ",""],
+["ネイルチップ",""],
+["銀テや飛来物を入れるケース",""],
+["コンタクト",""]
+]
+},
+{
+name:"あれば便利かも？",
+color:"yellow",
+items:[
+["飲み物",""],
+["目薬",""],
+["ごみ袋",""],
+["イヤホン",""],
+["摘まめるお菓子","羊羹やカステラなど"],
+["除菌","ウェット・スプレー"],
+["カイロ","冬"],
+["折り畳み傘","日傘"],
+["団扇・扇子・ハンディファン","夏"],
+["マスク",""],
+["日焼け止め",""],
+["保険証",""],
+["酔い止め",""],
+["替えの電池","ペンライト用"],
+["アイマスク","ホット"],
+["スマホショルダーストラップ",""],
+["ペットボトルホルダー",""]
+]
+}
 ];
 
-const STORAGE_KEY = "crewPacking_v3";
+const STORAGE_KEY="crewPacking_v4";
 
-let saved = {};
-try {
-  saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-} catch (e) {
-  saved = {};
+let saved={};
+try{
+saved=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};
+}catch(e){saved={};}
+
+let checks=saved.checks||{};
+let customItems=Array.isArray(saved.custom)?saved.custom:[];
+
+function save(){
+localStorage.setItem(STORAGE_KEY,JSON.stringify({
+checks:checks,
+custom:customItems
+}));
 }
 
-let checks = saved.checks || {};
-let customItems = Array.isArray(saved.custom) ? saved.custom : [];
+function createRow(parent,item,key,removable=false,index=0){
+const label=document.createElement("label");
+label.className="item";
 
-function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({
-    checks: checks,
-    custom: customItems
-  }));
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";
+checkbox.checked=!!checks[key];
+
+const text=document.createElement("span");
+text.className="item-text";
+text.textContent=item[0];
+
+if(item[1]){
+const note=document.createElement("small");
+note.textContent=item[1];
+text.appendChild(note);
 }
 
-function createRow(parent, item, key, removable = false, index = 0) {
-  const label = document.createElement("label");
-  label.className = "item";
+if(checkbox.checked)label.classList.add("done");
 
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.checked = !!checks[key];
+checkbox.addEventListener("change",()=>{
+checks[key]=checkbox.checked;
+save();
+render();
+});
 
-  const text = document.createElement("span");
-  text.className = "item-text";
-  text.textContent = item[0];
+label.append(checkbox,text);
 
-  if (item[1]) {
-    const note = document.createElement("small");
-    note.textContent = item[1];
-    text.appendChild(note);
-  }
-
-  if (checkbox.checked) {
-    label.classList.add("done");
-  }
-
-  checkbox.addEventListener("change", function() {
-    checks[key] = checkbox.checked;
-    save();
-    render();
-  });
-
-  label.appendChild(checkbox);
-  label.appendChild(text);
-
-  if (removable) {
-    const del = document.createElement("button");
-    del.type = "button";
-    del.className = "delete-btn";
-    del.textContent = "削除";
-
-    del.addEventListener("click", function() {
-      if (!confirm("この持ち物を削除する？")) return;
-
-      const removed = customItems.splice(index, 1)[0];
-      delete checks["custom-" + removed.id];
-      save();
-      render();
-    });
-
-    label.appendChild(del);
-  }
-
-  parent.appendChild(label);
+if(removable){
+const del=document.createElement("button");
+del.className="delete-btn";
+del.textContent="削除";
+del.addEventListener("click",()=>{
+if(!confirm("この持ち物を削除する？"))return;
+const removed=customItems.splice(index,1)[0];
+delete checks["custom-"+removed.id];
+save();
+render();
+});
+label.appendChild(del);
 }
 
-function render() {
-  const root = document.getElementById("lists");
-  root.innerHTML = "";
-
-  let total = 0;
-  let done = 0;
-
-  groups.forEach(function(group, g) {
-    const section = document.createElement("section");
-
-    /* カテゴリ色をここで指定 */
-    section.classList.add("category", "category-" + group.color);
-
-    const heading = document.createElement("h3");
-    heading.textContent = group.name;
-    section.appendChild(heading);
-
-    group.items.forEach(function(item, i) {
-      const key = "default-" + g + "-" + i;
-      total++;
-      if (checks[key]) done++;
-      createRow(section, item, key);
-    });
-
-    root.appendChild(section);
-  });
-
-  if (customItems.length > 0) {
-    const section = document.createElement("section");
-    section.className = "category custom-section";
-
-    const heading = document.createElement("h3");
-    heading.textContent = "自分で追加したもの";
-    section.appendChild(heading);
-
-    customItems.forEach(function(item, i) {
-      const key = "custom-" + item.id;
-      total++;
-      if (checks[key]) done++;
-      createRow(section, [item.name, ""], key, true, i);
-    });
-
-    root.appendChild(section);
-  }
-
-  const percent = total > 0
-    ? Math.round(done / total * 100) : 0;
-
-  document.getElementById("bar").style.width = percent + "%";
-  document.getElementById("percent").textContent = percent + "%";
-  document.getElementById("count").textContent =
-    done + " / " + total + " 準備完了";
+parent.appendChild(label);
 }
 
-function addItem() {
-  const input = document.getElementById("newItem");
-  const name = input.value.trim();
+function render(){
+const root=document.getElementById("lists");
+root.innerHTML="";
 
-  if (!name) {
-    alert("持ち物の名前を入力してね！");
-    return;
-  }
+let total=0,done=0;
 
-  customItems.push({
-    id: Date.now().toString(),
-    name: name
-  });
+groups.forEach((group,g)=>{
+const section=document.createElement("section");
+section.classList.add("category","category-"+group.color);
 
-  input.value = "";
-  save();
-  render();
+const heading=document.createElement("h3");
+heading.textContent=group.name;
+section.appendChild(heading);
+
+group.items.forEach((item,i)=>{
+const key="default-"+g+"-"+i;
+total++;
+if(checks[key])done++;
+createRow(section,item,key);
+});
+
+root.appendChild(section);
+});
+
+if(customItems.length){
+const section=document.createElement("section");
+section.className="category custom-section";
+
+const heading=document.createElement("h3");
+heading.textContent="自分で追加したもの";
+section.appendChild(heading);
+
+customItems.forEach((item,i)=>{
+const key="custom-"+item.id;
+total++;
+if(checks[key])done++;
+createRow(section,[item.name,""],key,true,i);
+});
+
+root.appendChild(section);
+}
+
+const percent=total?Math.round(done/total*100):0;
+document.getElementById("bar").style.width=percent+"%";
+document.getElementById("percent").textContent=percent+"%";
+document.getElementById("count").textContent=
+done+" / "+total+" 準備完了";
+}
+
+function addItem(){
+const input=document.getElementById("newItem");
+const name=input.value.trim();
+
+if(!name){
+alert("持ち物の名前を入力してね！");
+return;
+}
+
+customItems.push({
+id:Date.now().toString(),
+name:name
+});
+
+input.value="";
+save();
+render();
 }
 
 document.getElementById("addButton")
-  .addEventListener("click", addItem);
+.addEventListener("click",addItem);
 
 document.getElementById("newItem")
-  .addEventListener("keydown", function(e) {
-    if (e.key === "Enter") addItem();
-  });
+.addEventListener("keydown",e=>{
+if(e.key==="Enter")addItem();
+});
 
 document.getElementById("resetButton")
-  .addEventListener("click", function() {
-    if (!confirm("チェックをすべてリセットする？")) return;
-    checks = {};
-    save();
-    render();
-  });
+.addEventListener("click",()=>{
+if(!confirm("チェックをすべてリセットする？"))return;
+checks={};
+save();
+render();
+});
 
 document.getElementById("clearButton")
-  .addEventListener("click", function() {
-    if (!confirm("追加した持ち物をすべて削除する？")) return;
-
-    customItems.forEach(function(item) {
-      delete checks["custom-" + item.id];
-    });
-
-    customItems = [];
-    save();
-    render();
-  });
+.addEventListener("click",()=>{
+if(!confirm("追加した持ち物をすべて削除する？"))return;
+customItems.forEach(item=>{
+delete checks["custom-"+item.id];
+});
+customItems=[];
+save();
+render();
+});
 
 render();
 </script>
