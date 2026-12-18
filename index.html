@@ -196,13 +196,20 @@ main {
 
 .reset-button {
   display: block;
-  margin: 18px auto;
-  padding: 10px 16px;
+  width: 100%;
+  margin: 12px auto;
+  padding: 11px 16px;
   border: 1px solid #aaa;
   border-radius: 8px;
   background: white;
   color: #555;
   font-size: 13px;
+}
+
+.full-reset-button {
+  border-color: #b97878;
+  color: #9c4141;
+  margin-bottom: 20px;
 }
 
 footer {
@@ -248,6 +255,10 @@ footer {
   <button class="reset-button" id="resetButton">
     チェックをすべて外す
   </button>
+
+  <button class="reset-button full-reset-button" id="fullResetButton">
+    チェック表を初期化する
+  </button>
 </main>
 
 <footer>
@@ -255,7 +266,7 @@ footer {
 </footer>
 
 <script>
-const STORAGE_KEY = "crewPacking_original_v1";
+const STORAGE_KEY = "crewPacking_original_v2";
 
 const categories = [
   {
@@ -337,6 +348,7 @@ const categories = [
 
 function createInitialItems() {
   const result = [];
+
   categories.forEach(category => {
     category.items.forEach(entry => {
       result.push({
@@ -348,6 +360,7 @@ function createInitialItems() {
       });
     });
   });
+
   return result;
 }
 
@@ -358,6 +371,7 @@ function loadItems() {
   } catch (error) {
     console.log("保存データを読み込めませんでした", error);
   }
+
   return createInitialItems();
 }
 
@@ -389,6 +403,7 @@ function render() {
       checkbox.type = "checkbox";
       checkbox.checked = item.checked;
       checkbox.setAttribute("aria-label", item.name + "のチェック");
+
       checkbox.addEventListener("change", () => {
         item.checked = checkbox.checked;
         saveItems();
@@ -410,6 +425,7 @@ function render() {
       remove.className = "delete-button";
       remove.textContent = "×";
       remove.setAttribute("aria-label", item.name + "を削除");
+
       remove.addEventListener("click", () => {
         items = items.filter(target => target.id !== item.id);
         saveItems();
@@ -467,11 +483,27 @@ document.getElementById("newItem").addEventListener("keydown", event => {
   if (event.key === "Enter") addItem();
 });
 
+// チェックだけをすべて解除
 document.getElementById("resetButton").addEventListener("click", () => {
   if (!confirm("すべてのチェックを外しますか？")) return;
-  items.forEach(item => item.checked = false);
+
+  items.forEach(item => {
+    item.checked = false;
+  });
+
   saveItems();
   render();
+});
+
+// チェック表全体を初期状態に戻す
+document.getElementById("fullResetButton").addEventListener("click", () => {
+  if (!confirm("チェック表を初期状態に戻しますか？\n追加・削除した項目も元に戻ります。")) return;
+
+  items = createInitialItems();
+  saveItems();
+  render();
+
+  alert("チェック表を初期化しました！");
 });
 
 render();
