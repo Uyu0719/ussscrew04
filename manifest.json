@@ -1,8 +1,7 @@
-
 {
-  "name": "crew 持ち物チェックリスト",
+  "name": "浦島坂田船 crewの持ち物チェックリスト",
   "short_name": "crewチェック",
-  "description": "浦島坂田船crewのためのライブ持ち物チェックリスト",
+  "description": "ライブ・イベント・宿泊の持ち物チェックリスト",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -11,9 +10,9 @@
   "lang": "ja",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
