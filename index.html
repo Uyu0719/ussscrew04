@@ -9,231 +9,289 @@
 <title>CREW PACKING LIST</title>
 
 <style>
-*{box-sizing:border-box}
-
-:root{
-  --wine:#873047;
-  --bg:#faf8f3;
-  --text:#382d32;
+* {
+  box-sizing: border-box;
 }
 
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,
-  "Hiragino Kaku Gothic ProN",sans-serif;
+body {
+  margin: 0;
+  background: #faf8f3;
+  color: #352c30;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Hiragino Kaku Gothic ProN", sans-serif;
 }
 
-header{
-  background:var(--wine);
-  color:white;
-  text-align:center;
-  padding:27px 15px 23px;
+/* ヘッダー */
+header {
+  background: #873047;
+  color: white;
+  text-align: center;
+  padding: 27px 15px 24px;
 }
 
-header h1{
-  font-size:25px;
-  margin:0;
-  letter-spacing:1px;
+header h1 {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: 1px;
 }
 
-header p{
-  font-size:11px;
-  letter-spacing:3px;
-  margin:8px 0 0;
+header p {
+  margin: 8px 0 0;
+  font-size: 11px;
+  letter-spacing: 3px;
 }
 
-main{
-  max-width:680px;
-  margin:auto;
-  padding:20px 14px 45px;
+/* メイン */
+main {
+  width: 100%;
+  max-width: 680px;
+  margin: auto;
+  padding: 20px 14px 45px;
 }
 
-.intro{text-align:center;margin:5px 0 22px}
-.intro h2{font-size:19px;margin:0 0 7px}
-.intro p{font-size:12px;color:#95868a;margin:0}
-
-.progress-area{
-  background:white;
-  border-radius:13px;
-  padding:15px;
-  margin-bottom:18px;
-  box-shadow:0 2px 10px #49313a0c;
+.intro {
+  text-align: center;
+  margin: 5px 0 22px;
 }
 
-.progress{
-  height:10px;
-  background:#eee6e8;
-  border-radius:20px;
-  overflow:hidden;
+.intro h2 {
+  font-size: 19px;
+  margin: 0 0 7px;
 }
 
-#bar{
-  height:100%;
-  width:0;
-  background:var(--wine);
-  border-radius:20px;
-  transition:width .25s;
+.intro p {
+  font-size: 12px;
+  color: #95868a;
+  margin: 0;
 }
 
-.progress-info{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:9px;
-  font-size:12px;
-  color:#80636b;
+/* 進捗 */
+.progress-area {
+  background: white;
+  border-radius: 13px;
+  padding: 15px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 10px #49313a0c;
 }
 
-section{
-  border-radius:13px;
-  padding:15px;
-  margin:15px 0;
-  border:1px solid transparent;
+.progress {
+  height: 10px;
+  background: #eee6e8;
+  border-radius: 20px;
+  overflow: hidden;
 }
 
-section h3{
-  font-size:16px;
-  margin:0 0 12px;
+#bar {
+  height: 100%;
+  width: 0%;
+  background: #873047;
+  border-radius: 20px;
+  transition: width .25s;
 }
 
-.category-0{
-  background:#f0f6ed;
-  border-color:#dce9d5;
-}
-.category-0 h3{color:#55764c}
-.category-0 input{accent-color:#64875a}
-
-.category-1{
-  background:#f1edf7;
-  border-color:#e4dced;
-}
-.category-1 h3{color:#78618f}
-.category-1 input{accent-color:#806a9c}
-
-.category-2{
-  background:#f8eeeb;
-  border-color:#efdfd9;
-}
-.category-2 h3{color:#a65e64}
-.category-2 input{accent-color:#b56d73}
-
-.category-3{
-  background:#f8f4e5;
-  border-color:#eee6c9;
-}
-.category-3 h3{color:#927b37}
-.category-3 input{accent-color:#a38b42}
-
-.custom-section{
-  background:#f2eef0;
-  border-color:#e7dfe2;
-}
-.custom-section h3{color:#805b69}
-
-.item{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:11px 3px;
-  border-bottom:1px solid #0000000c;
-  font-size:14px;
-  min-height:44px;
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  font-size: 12px;
+  color: #80636b;
 }
 
-.item:last-child{border-bottom:0}
-
-.item input{
-  width:19px;
-  height:19px;
-  flex-shrink:0;
-  margin:0;
+/* カテゴリ共通 */
+.category {
+  border-radius: 13px;
+  padding: 15px;
+  margin: 15px 0;
+  border: 1px solid transparent;
 }
 
-.item-text{
-  flex:1;
-  min-width:0;
-  line-height:1.5;
+.category h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
 }
 
-.item small{
-  display:block;
-  color:#97888c;
-  font-size:11px;
-  margin-top:2px;
+/* 必須：グリーン */
+.category-green {
+  background: #edf5e9;
+  border-color: #d5e7cd;
 }
 
-.item.done .item-text{
-  text-decoration:line-through;
-  color:#a99fa2;
+.category-green h3 {
+  color: #55764c;
 }
 
-.delete-btn{
-  background:#eee5e7;
-  color:#805b69;
-  padding:6px 9px;
-  font-size:11px;
+.category-green input {
+  accent-color: #64875a;
 }
 
-.add-box{
-  background:white;
-  border:1px solid #eee5e7;
-  border-radius:13px;
-  padding:16px;
-  margin-top:18px;
+/* 宿泊：パープル */
+.category-purple {
+  background: #f0ebf7;
+  border-color: #dfd5ed;
 }
 
-.add-box h3{font-size:15px;margin:0 0 12px}
-
-.add-form{
-  display:flex;
-  gap:7px;
+.category-purple h3 {
+  color: #78618f;
 }
 
-.add-form input{
-  min-width:0;
-  flex:1;
-  padding:11px;
-  border:1px solid #ddd;
-  border-radius:8px;
-  font-size:14px;
+.category-purple input {
+  accent-color: #806a9c;
 }
 
-button{
-  border:0;
-  border-radius:8px;
-  background:var(--wine);
-  color:white;
-  padding:10px 14px;
-  font-size:13px;
-  cursor:pointer;
+/* 個人別：ピンク */
+.category-pink {
+  background: #f8eceb;
+  border-color: #efd9d8;
 }
 
-.add-form button{white-space:nowrap}
-
-.actions{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  margin-top:15px;
+.category-pink h3 {
+  color: #a65e64;
 }
 
-.actions button{
-  background:#eee7e9;
-  color:#68434d;
+.category-pink input {
+  accent-color: #b56d73;
 }
 
-footer{
-  text-align:center;
-  color:#a18f94;
-  font-size:11px;
-  padding:22px 10px;
+/* 便利：イエロー */
+.category-yellow {
+  background: #f8f3df;
+  border-color: #eee4bf;
 }
 
-@media(max-width:380px){
-  header h1{font-size:22px}
-  main{padding:17px 11px 35px}
+.category-yellow h3 {
+  color: #927b37;
+}
+
+.category-yellow input {
+  accent-color: #a38b42;
+}
+
+/* 持ち物 */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 45px;
+  padding: 10px 3px;
+  border-bottom: 1px solid #0000000c;
+  font-size: 14px;
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.item input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.item-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.item small {
+  display: block;
+  color: #95878b;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.item.done .item-text {
+  color: #a99fa2;
+  text-decoration: line-through;
+}
+
+/* 追加項目 */
+.custom-section {
+  background: #f2eef0;
+  border: 1px solid #e7dfe2;
+}
+
+.custom-section h3 {
+  color: #805b69;
+}
+
+.delete-btn {
+  background: #eee3e6;
+  color: #805b69;
+  padding: 7px 10px;
+  font-size: 11px;
+}
+
+/* 入力欄 */
+.add-box {
+  background: white;
+  border: 1px solid #eee5e7;
+  border-radius: 13px;
+  padding: 16px;
+  margin-top: 18px;
+}
+
+.add-box h3 {
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.add-form {
+  display: flex;
+  gap: 7px;
+}
+
+.add-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  background: #873047;
+  color: white;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+.add-form button {
+  white-space: nowrap;
+}
+
+/* 操作ボタン */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.actions button {
+  background: #eee7e9;
+  color: #68434d;
+}
+
+footer {
+  text-align: center;
+  color: #a18f94;
+  font-size: 11px;
+  padding: 22px 10px;
+}
+
+@media (max-width: 380px) {
+  header h1 {
+    font-size: 22px;
+  }
+
+  main {
+    padding: 17px 11px 35px;
+  }
 }
 </style>
 </head>
@@ -286,101 +344,104 @@ footer{
 </footer>
 
 <script>
-const defaultGroups = [
+const groups = [
   {
-    name:"必須",
-    items:[
-      ["スマホ",""],
-      ["財布",""],
-      ["小銭","コインロッカー・ドリンク代"],
-      ["身分証明書",""],
-      ["ティッシュ＆ハンカチ",""],
-      ["ペンライト",""],
-      ["モバイルバッテリー","コード"]
+    name: "必須",
+    color: "green",
+    items: [
+      ["スマホ", ""],
+      ["財布", ""],
+      ["小銭", "コインロッカー・ドリンク代"],
+      ["身分証明書", ""],
+      ["ティッシュ＆ハンカチ", ""],
+      ["ペンライト", ""],
+      ["モバイルバッテリー", "コード"]
     ]
   },
   {
-    name:"宿泊",
-    items:[
-      ["充電ポート","コード"],
-      ["メイク道具一式",""],
-      ["参戦服",""],
-      ["靴下","ストッキング"],
-      ["下着一式","宿泊数に応じて"],
-      ["スキンケアセット",""],
-      ["メイク落とし",""],
-      ["オーラルケアセット",""],
-      ["バスセット","洗顔料など"],
-      ["部屋着","宿泊先による"],
-      ["ヘアアイロン",""],
-      ["ヘアスプレー","ヘアワックス"],
-      ["コンタクトケース","洗浄液"],
-      ["ヘアケアセット","オイルなど"]
+    name: "宿泊",
+    color: "purple",
+    items: [
+      ["充電ポート", "コード"],
+      ["メイク道具一式", ""],
+      ["参戦服", ""],
+      ["靴下", "ストッキング"],
+      ["下着一式", "宿泊数に応じて"],
+      ["スキンケアセット", ""],
+      ["メイク落とし", ""],
+      ["オーラルケアセット", ""],
+      ["バスセット", "洗顔料など"],
+      ["部屋着", "宿泊先による"],
+      ["ヘアアイロン", ""],
+      ["ヘアスプレー", "ヘアワックス"],
+      ["コンタクトケース", "洗浄液"],
+      ["ヘアケアセット", "オイルなど"]
     ]
   },
   {
-    name:"人によっては必要なもの",
-    items:[
-      ["鍵","家・車など"],
-      ["薬","サプリなど"],
-      ["購入したグッズを入れる袋",""],
-      ["生理用品",""],
-      ["双眼鏡",""],
-      ["ツアータオル",""],
-      ["Tシャツ","法被"],
-      ["手紙",""],
-      ["ぬい＆アクスタ","アクキー"],
-      ["痛バッグ",""],
-      ["ネイルチップ",""],
-      ["銀テや飛来物を入れるケース",""],
-      ["コンタクト",""]
+    name: "人によっては必要なもの",
+    color: "pink",
+    items: [
+      ["鍵", "家・車など"],
+      ["薬", "サプリなど"],
+      ["購入したグッズを入れる袋", ""],
+      ["生理用品", ""],
+      ["双眼鏡", ""],
+      ["ツアータオル", ""],
+      ["Tシャツ", "法被"],
+      ["手紙", ""],
+      ["ぬい＆アクスタ", "アクキー"],
+      ["痛バッグ", ""],
+      ["ネイルチップ", ""],
+      ["銀テや飛来物を入れるケース", ""],
+      ["コンタクト", ""]
     ]
   },
   {
-    name:"あれば便利かも？",
-    items:[
-      ["飲み物",""],
-      ["日薬",""],
-      ["ごみ袋",""],
-      ["イヤホン",""],
-      ["摘まめるお菓子","羊羹やカステラなど"],
-      ["除菌","ウェット・スプレー"],
-      ["カイロ","冬"],
-      ["折り畳み傘","日傘"],
-      ["団扇・扇子・ハンディファン","夏"],
-      ["マスク",""],
-      ["日焼け止め",""],
-      ["保険証",""],
-      ["酔い止め",""],
-      ["替えの電池","ペンライト用"],
-      ["アイマスク","ホット"],
-      ["スマホショルダーストラップ",""],
-      ["ペットボトルホルダー",""]
+    name: "あれば便利かも？",
+    color: "yellow",
+    items: [
+      ["飲み物", ""],
+      ["目薬", ""],
+      ["ごみ袋", ""],
+      ["イヤホン", ""],
+      ["摘まめるお菓子", "羊羹やカステラなど"],
+      ["除菌", "ウェット・スプレー"],
+      ["カイロ", "冬"],
+      ["折り畳み傘", "日傘"],
+      ["団扇・扇子・ハンディファン", "夏"],
+      ["マスク", ""],
+      ["日焼け止め", ""],
+      ["保険証", ""],
+      ["酔い止め", ""],
+      ["替えの電池", "ペンライト用"],
+      ["アイマスク", "ホット"],
+      ["スマホショルダーストラップ", ""],
+      ["ペットボトルホルダー", ""]
     ]
   }
 ];
 
-const STORAGE_KEY = "crewPacking_v2";
+const STORAGE_KEY = "crewPacking_v3";
 
 let saved = {};
-try{
+try {
   saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-}catch(e){
+} catch (e) {
   saved = {};
 }
 
 let checks = saved.checks || {};
-let customItems = Array.isArray(saved.custom)
-  ? saved.custom : [];
+let customItems = Array.isArray(saved.custom) ? saved.custom : [];
 
-function save(){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify({
-    checks,
-    custom:customItems
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    checks: checks,
+    custom: customItems
   }));
 }
 
-function createRow(parent,item,key,removable=false,index=0){
+function createRow(parent, item, key, removable = false, index = 0) {
   const label = document.createElement("label");
   label.className = "item";
 
@@ -392,15 +453,17 @@ function createRow(parent,item,key,removable=false,index=0){
   text.className = "item-text";
   text.textContent = item[0];
 
-  if(item[1]){
+  if (item[1]) {
     const note = document.createElement("small");
     note.textContent = item[1];
     text.appendChild(note);
   }
 
-  if(checkbox.checked) label.classList.add("done");
+  if (checkbox.checked) {
+    label.classList.add("done");
+  }
 
-  checkbox.addEventListener("change",()=>{
+  checkbox.addEventListener("change", function() {
     checks[key] = checkbox.checked;
     save();
     render();
@@ -409,16 +472,17 @@ function createRow(parent,item,key,removable=false,index=0){
   label.appendChild(checkbox);
   label.appendChild(text);
 
-  if(removable){
+  if (removable) {
     const del = document.createElement("button");
     del.type = "button";
     del.className = "delete-btn";
     del.textContent = "削除";
 
-    del.addEventListener("click",()=>{
-      if(!confirm("この持ち物を削除する？")) return;
-      customItems.splice(index,1);
-      delete checks[key];
+    del.addEventListener("click", function() {
+      if (!confirm("この持ち物を削除する？")) return;
+
+      const removed = customItems.splice(index, 1)[0];
+      delete checks["custom-" + removed.id];
       save();
       render();
     });
@@ -429,74 +493,72 @@ function createRow(parent,item,key,removable=false,index=0){
   parent.appendChild(label);
 }
 
-function render(){
+function render() {
   const root = document.getElementById("lists");
   root.innerHTML = "";
 
   let total = 0;
   let done = 0;
 
-  defaultGroups.forEach((group,g)=>{
+  groups.forEach(function(group, g) {
     const section = document.createElement("section");
-    section.className = "category-"+g;
+
+    /* カテゴリ色をここで指定 */
+    section.classList.add("category", "category-" + group.color);
 
     const heading = document.createElement("h3");
     heading.textContent = group.name;
     section.appendChild(heading);
 
-    group.items.forEach((item,i)=>{
-      const key = "default-"+g+"-"+i;
+    group.items.forEach(function(item, i) {
+      const key = "default-" + g + "-" + i;
       total++;
-      if(checks[key]) done++;
-      createRow(section,item,key);
+      if (checks[key]) done++;
+      createRow(section, item, key);
     });
 
     root.appendChild(section);
   });
 
-  if(customItems.length){
+  if (customItems.length > 0) {
     const section = document.createElement("section");
-    section.className = "custom-section";
+    section.className = "category custom-section";
 
     const heading = document.createElement("h3");
     heading.textContent = "自分で追加したもの";
     section.appendChild(heading);
 
-    customItems.forEach((item,i)=>{
-      const key = "custom-"+item.id;
+    customItems.forEach(function(item, i) {
+      const key = "custom-" + item.id;
       total++;
-      if(checks[key]) done++;
-      createRow(section,[item.name,""],key,true,i);
+      if (checks[key]) done++;
+      createRow(section, [item.name, ""], key, true, i);
     });
 
     root.appendChild(section);
   }
 
-  const percent = total
-    ? Math.round(done/total*100) : 0;
+  const percent = total > 0
+    ? Math.round(done / total * 100) : 0;
 
-  document.getElementById("bar").style.width =
-    percent+"%";
-
-  document.getElementById("percent").textContent =
-    percent+"%";
-
+  document.getElementById("bar").style.width = percent + "%";
+  document.getElementById("percent").textContent = percent + "%";
   document.getElementById("count").textContent =
-    done+" / "+total+" 準備完了";
+    done + " / " + total + " 準備完了";
 }
 
-function addItem(){
+function addItem() {
   const input = document.getElementById("newItem");
   const name = input.value.trim();
 
-  if(!name){
+  if (!name) {
     alert("持ち物の名前を入力してね！");
     return;
   }
 
   customItems.push({
-    id:Date.now().toString(),
-    name:name
+    id: Date.now().toString(),
+    name: name
   });
 
   input.value = "";
@@ -505,27 +567,29 @@ function addItem(){
 }
 
 document.getElementById("addButton")
-  .addEventListener("click",addItem);
+  .addEventListener("click", addItem);
 
 document.getElementById("newItem")
-  .addEventListener("keydown",e=>{
-    if(e.key==="Enter") addItem();
+  .addEventListener("keydown", function(e) {
+    if (e.key === "Enter") addItem();
   });
 
 document.getElementById("resetButton")
-  .addEventListener("click",()=>{
-    if(!confirm("チェックをすべてリセットする？")) return;
+  .addEventListener("click", function() {
+    if (!confirm("チェックをすべてリセットする？")) return;
     checks = {};
     save();
     render();
   });
 
 document.getElementById("clearButton")
-  .addEventListener("click",()=>{
-    if(!confirm("自分で追加した持ち物をすべて削除する？")) return;
-    customItems.forEach(item=>{
-      delete checks["custom-"+item.id];
+  .addEventListener("click", function() {
+    if (!confirm("追加した持ち物をすべて削除する？")) return;
+
+    customItems.forEach(function(item) {
+      delete checks["custom-" + item.id];
     });
+
     customItems = [];
     save();
     render();
