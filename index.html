@@ -2,14 +2,14 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#171717">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="crewチェック">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon.png">
-<title>crew 持ち物チェックリスト</title>
+<title>crewの持ち物チェックリスト</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -17,7 +17,7 @@
 body {
   margin: 0;
   background: #f5f5f5;
-  color: #222;
+  color: #292929;
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
 }
 
@@ -25,64 +25,71 @@ header {
   background: #171717;
   color: white;
   text-align: center;
-  padding: 25px 15px;
+  padding: 24px 14px;
 }
 
 header h1 {
   margin: 0;
-  font-size: 22px;
+  font-size: 23px;
+  font-weight: 800;
 }
 
 header p {
-  margin: 8px 0 0;
-  font-size: 12px;
+  margin: 7px 0 0;
   color: #ccc;
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
 main {
-  max-width: 650px;
-  margin: 0 auto;
-  padding: 16px;
+  width: 100%;
+  max-width: 720px;
+  margin: auto;
+  padding: 15px;
 }
 
 .progress-area {
   background: white;
-  border-radius: 12px;
   padding: 16px;
+  border-radius: 13px;
   margin-bottom: 18px;
+  box-shadow: 0 2px 8px #0000000a;
 }
 
-.progress-text {
+.progress-top {
   display: flex;
   justify-content: space-between;
+  gap: 10px;
   font-size: 14px;
   margin-bottom: 10px;
 }
 
 .progress-bar {
   height: 10px;
-  background: #e8e8e8;
   border-radius: 20px;
+  background: #e8e8e8;
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  width: 0%;
+  width: 0;
   background: #555;
+  border-radius: 20px;
   transition: width .2s;
 }
 
 .category {
   border: 2px solid;
   border-radius: 13px;
-  padding: 15px;
+  padding: 14px;
   margin-bottom: 16px;
 }
 
 .category h2 {
+  font-size: 18px;
   margin: 0 0 12px;
-  font-size: 17px;
+  color: #292929;
 }
 
 .category-green {
@@ -109,10 +116,11 @@ main {
   display: flex;
   align-items: center;
   gap: 9px;
-  background: rgba(255,255,255,.72);
+  background: #ffffffbd;
   border-radius: 8px;
   padding: 10px;
   margin-bottom: 7px;
+  min-height: 42px;
 }
 
 .item:last-child { margin-bottom: 0; }
@@ -120,48 +128,57 @@ main {
 .item input {
   width: 19px;
   height: 19px;
-  accent-color: #333;
   flex-shrink: 0;
+  accent-color: #333;
 }
 
-.item span {
+.item-name {
   flex: 1;
   font-size: 14px;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
-.item.checked span {
+.item.checked .item-name {
   text-decoration: line-through;
-  opacity: .5;
+  opacity: .48;
+}
+
+.item-note {
+  display: block;
+  font-size: 11px;
+  color: #777;
+  margin-top: 2px;
 }
 
 .delete-button {
-  border: none;
+  border: 0;
   background: transparent;
   color: #777;
-  font-size: 18px;
+  font-size: 20px;
   padding: 2px 5px;
 }
 
 .add-area {
   background: white;
-  border-radius: 12px;
   padding: 16px;
+  border-radius: 13px;
   margin-top: 20px;
 }
 
 .add-area h2 {
-  font-size: 16px;
+  font-size: 17px;
   margin: 0 0 12px;
 }
 
 .add-area input,
 .add-area select {
+  display: block;
   width: 100%;
-  padding: 11px;
+  padding: 12px;
   border: 1px solid #ccc;
   border-radius: 8px;
-  margin-bottom: 9px;
+  margin-bottom: 10px;
   font-size: 14px;
   background: white;
 }
@@ -169,21 +186,23 @@ main {
 .add-button {
   width: 100%;
   padding: 12px;
-  border: none;
+  border: 0;
   border-radius: 8px;
   background: #222;
   color: white;
   font-size: 14px;
+  font-weight: bold;
 }
 
 .reset-button {
   display: block;
   margin: 18px auto;
-  padding: 9px 16px;
+  padding: 10px 16px;
   border: 1px solid #aaa;
   border-radius: 8px;
   background: white;
   color: #555;
+  font-size: 13px;
 }
 
 footer {
@@ -197,13 +216,13 @@ footer {
 
 <body>
 <header>
-  <h1>crew 持ち物チェックリスト</h1>
+  <h1>crewの持ち物チェックリスト</h1>
   <p>LIVE / EVENT CHECK LIST</p>
 </header>
 
 <main>
   <section class="progress-area">
-    <div class="progress-text">
+    <div class="progress-top">
       <strong>準備の進み具合</strong>
       <span id="progressText">0 / 0</span>
     </div>
@@ -215,20 +234,18 @@ footer {
   <div id="categories"></div>
 
   <section class="add-area">
-    <h2>＋ 持ち物を追加</h2>
+    <h2>＋ 都度必要なものを追加</h2>
     <input id="newItem" type="text" placeholder="追加する持ち物を入力">
-
     <select id="newCategory">
-      <option value="green">必需品</option>
-      <option value="purple">ライブ用品</option>
-      <option value="pink">身だしなみ</option>
-      <option value="yellow">その他</option>
+      <option value="green">必須</option>
+      <option value="purple">宿泊</option>
+      <option value="pink">人によっては必要なもの</option>
+      <option value="yellow">あれば便利かも？</option>
     </select>
-
-    <button class="add-button" onclick="addItem()">追加する</button>
+    <button class="add-button" id="addButton">追加する</button>
   </section>
 
-  <button class="reset-button" onclick="resetChecks()">
+  <button class="reset-button" id="resetButton">
     チェックをすべて外す
   </button>
 </main>
@@ -238,40 +255,113 @@ footer {
 </footer>
 
 <script>
-const STORAGE_KEY = "crewPacking_v5";
+const STORAGE_KEY = "crewPacking_original_v1";
 
-const categoryInfo = [
-  { id: "green", name: "必需品" },
-  { id: "purple", name: "ライブ用品" },
-  { id: "pink", name: "身だしなみ" },
-  { id: "yellow", name: "その他" }
+const categories = [
+  {
+    id: "green",
+    name: "必須",
+    items: [
+      ["スマホ"],
+      ["財布"],
+      ["小銭", "コインロッカー＆ドリンク代"],
+      ["身分証明書"],
+      ["ティッシュ＆ハンカチ"],
+      ["ペンラ or リングライト"],
+      ["モバイルバッテリー", "コード"]
+    ]
+  },
+  {
+    id: "purple",
+    name: "宿泊",
+    items: [
+      ["充電ポート", "コード"],
+      ["メイク道具一式"],
+      ["参戦服"],
+      ["靴下", "ストッキング"],
+      ["下着一式", "宿泊数に応じて"],
+      ["スキンケアセット"],
+      ["メイク落とし"],
+      ["オーラルケアセット"],
+      ["バスセット", "洗顔料 etc"],
+      ["部屋着", "宿泊先による"],
+      ["ヘアアイロン"],
+      ["ヘアスプレー", "ヘアワックス"],
+      ["コンタクトケース", "洗浄液"],
+      ["ヘアケアセット", "オイル etc"]
+    ]
+  },
+  {
+    id: "pink",
+    name: "人によっては必要なもの",
+    items: [
+      ["鍵", "家・車 etc"],
+      ["薬", "サプリ etc"],
+      ["購入したグッズを入れる袋"],
+      ["生理用品"],
+      ["双眼鏡"],
+      ["ツアータオル"],
+      ["Tシャツ", "法被"],
+      ["手紙"],
+      ["ぬい＆アクスタ", "アクキー"],
+      ["痛バッグ"],
+      ["ネイルチップ"],
+      ["銀テや飛来物を入れるケース"],
+      ["コンタクト"]
+    ]
+  },
+  {
+    id: "yellow",
+    name: "あれば便利かも？",
+    items: [
+      ["飲み物"],
+      ["目薬"],
+      ["ごみ袋"],
+      ["イヤホン"],
+      ["摘まめるお菓子", "羊羹やカステラ etc"],
+      ["除菌", "ウェット・スプレー"],
+      ["カイロ", "冬"],
+      ["折り畳み傘", "日傘"],
+      ["団扇・扇子・ハンディファン", "夏"],
+      ["マスク"],
+      ["日焼け止め"],
+      ["保険証"],
+      ["酔い止め"],
+      ["替えの電池"],
+      ["アイマスク", "ホット"],
+      ["スマホショルダーストラップ"],
+      ["ペットボトルホルダー"]
+    ]
+  }
 ];
 
-const defaultItems = [
-  { name: "スマートフォン", color: "green", checked: false },
-  { name: "財布", color: "green", checked: false },
-  { name: "身分証明書", color: "green", checked: false },
-  { name: "チケット", color: "purple", checked: false },
-  { name: "ペンライト", color: "purple", checked: false },
-  { name: "タオル", color: "purple", checked: false },
-  { name: "双眼鏡", color: "purple", checked: false },
-  { name: "メイク用品", color: "pink", checked: false },
-  { name: "コンタクト・眼鏡", color: "pink", checked: false },
-  { name: "ヘアアイロン", color: "pink", checked: false },
-  { name: "着替え", color: "yellow", checked: false },
-  { name: "充電器", color: "yellow", checked: false }
-];
-
-let items = loadItems();
+function createInitialItems() {
+  const result = [];
+  categories.forEach(category => {
+    category.items.forEach(entry => {
+      result.push({
+        id: crypto.randomUUID(),
+        name: entry[0],
+        note: entry[1] || "",
+        color: category.id,
+        checked: false
+      });
+    });
+  });
+  return result;
+}
 
 function loadItems() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : [...defaultItems];
-  } catch (e) {
-    return [...defaultItems];
+    if (saved) return JSON.parse(saved);
+  } catch (error) {
+    console.log("保存データを読み込めませんでした", error);
   }
+  return createInitialItems();
 }
+
+let items = loadItems();
 
 function saveItems() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
@@ -281,7 +371,7 @@ function render() {
   const container = document.getElementById("categories");
   container.innerHTML = "";
 
-  categoryInfo.forEach(category => {
+  categories.forEach(category => {
     const section = document.createElement("section");
     section.className = "category category-" + category.id;
 
@@ -289,7 +379,7 @@ function render() {
     heading.textContent = category.name;
     section.appendChild(heading);
 
-    items.forEach((item, index) => {
+    items.forEach(item => {
       if (item.color !== category.id) return;
 
       const row = document.createElement("div");
@@ -298,28 +388,35 @@ function render() {
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
       checkbox.checked = item.checked;
+      checkbox.setAttribute("aria-label", item.name + "のチェック");
       checkbox.addEventListener("change", () => {
-        items[index].checked = checkbox.checked;
+        item.checked = checkbox.checked;
         saveItems();
         render();
       });
 
-      const name = document.createElement("span");
-      name.textContent = item.name;
+      const name = document.createElement("div");
+      name.className = "item-name";
+      name.append(document.createTextNode(item.name));
 
-      const deleteButton = document.createElement("button");
-      deleteButton.className = "delete-button";
-      deleteButton.textContent = "×";
-      deleteButton.setAttribute("aria-label", "削除");
-      deleteButton.addEventListener("click", () => {
-        items.splice(index, 1);
+      if (item.note) {
+        const note = document.createElement("small");
+        note.className = "item-note";
+        note.textContent = "（" + item.note + "）";
+        name.appendChild(note);
+      }
+
+      const remove = document.createElement("button");
+      remove.className = "delete-button";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", item.name + "を削除");
+      remove.addEventListener("click", () => {
+        items = items.filter(target => target.id !== item.id);
         saveItems();
         render();
       });
 
-      row.appendChild(checkbox);
-      row.appendChild(name);
-      row.appendChild(deleteButton);
+      row.append(checkbox, name, remove);
       section.appendChild(row);
     });
 
@@ -332,7 +429,7 @@ function render() {
 function updateProgress() {
   const total = items.length;
   const checked = items.filter(item => item.checked).length;
-  const percent = total === 0 ? 0 : checked / total * 100;
+  const percent = total ? checked / total * 100 : 0;
 
   document.getElementById("progressText").textContent =
     checked + " / " + total;
@@ -351,30 +448,39 @@ function addItem() {
     return;
   }
 
-  items.push({ name, color, checked: false });
+  items.push({
+    id: crypto.randomUUID(),
+    name,
+    note: "",
+    color,
+    checked: false
+  });
+
   input.value = "";
   saveItems();
   render();
 }
 
-function resetChecks() {
+document.getElementById("addButton").addEventListener("click", addItem);
+
+document.getElementById("newItem").addEventListener("keydown", event => {
+  if (event.key === "Enter") addItem();
+});
+
+document.getElementById("resetButton").addEventListener("click", () => {
   if (!confirm("すべてのチェックを外しますか？")) return;
-
-  items.forEach(item => {
-    item.checked = false;
-  });
-
+  items.forEach(item => item.checked = false);
   saveItems();
   render();
-}
+});
 
 render();
 
-// オフライン表示用のService Workerを登録
+// オフライン表示用 Service Worker
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js")
-      .catch(error => console.log("Service Worker登録エラー:", error));
+      .catch(error => console.log("Service Worker登録エラー", error));
   });
 }
 </script>
