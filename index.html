@@ -4,12 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#171717">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="crewチェック">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon.png">
 <title>crew 持ち物チェックリスト</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -112,9 +115,7 @@ main {
   margin-bottom: 7px;
 }
 
-.item:last-child {
-  margin-bottom: 0;
-}
+.item:last-child { margin-bottom: 0; }
 
 .item input {
   width: 19px;
@@ -195,14 +196,12 @@ footer {
 </head>
 
 <body>
-
 <header>
   <h1>crew 持ち物チェックリスト</h1>
   <p>LIVE / EVENT CHECK LIST</p>
 </header>
 
 <main>
-
   <section class="progress-area">
     <div class="progress-text">
       <strong>準備の進み具合</strong>
@@ -217,7 +216,6 @@ footer {
 
   <section class="add-area">
     <h2>＋ 持ち物を追加</h2>
-
     <input id="newItem" type="text" placeholder="追加する持ち物を入力">
 
     <select id="newCategory">
@@ -233,11 +231,10 @@ footer {
   <button class="reset-button" onclick="resetChecks()">
     チェックをすべて外す
   </button>
-
 </main>
 
 <footer>
-  自分のスマホでチェック状況を保存できます。
+  チェック状況はこの端末に保存されます。
 </footer>
 
 <script>
@@ -354,12 +351,7 @@ function addItem() {
     return;
   }
 
-  items.push({
-    name: name,
-    color: color,
-    checked: false
-  });
-
+  items.push({ name, color, checked: false });
   input.value = "";
   saveItems();
   render();
@@ -377,7 +369,14 @@ function resetChecks() {
 }
 
 render();
-</script>
 
+// オフライン表示用のService Workerを登録
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.log("Service Worker登録エラー:", error));
+  });
+}
+</script>
 </body>
 </html>
